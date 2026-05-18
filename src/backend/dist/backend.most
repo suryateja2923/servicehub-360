@@ -1,0 +1,149 @@
+// Version: 1.0.0
+type ApprovalStatus__647984539 = {#approved; #pending; #rejected};
+type BookingStatus__10176221 = {#cancelled; #completed; #confirmed; #pending};
+type Booking__628731632 =
+  {
+    bookingDate : Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    customerId : UserId__158757552;
+    id : Nat;
+    providerId : UserId__158757552;
+    serviceCategory : ServiceCategory__347638389;
+    status : BookingStatus__10176221
+  };
+type CustomerProfile__618613503 =
+  {
+    aadhaarNumber : Text;
+    address : Text;
+    age : Nat;
+    city : Text;
+    email : Text;
+    name : Text;
+    phone : Text;
+    pinCode : Text;
+    principal : UserId__158757552;
+    registeredAt : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExperienceRange__577261143 =
+  {
+    #elevenToFifteen;
+    #fortyFivePlus;
+    #oneToTwo;
+    #sixToTen;
+    #sixteenToTwenty;
+    #thirtyOnePlus;
+    #threeToFive;
+    #twentyOneToThirty
+  };
+type ExternalBlob__10656155 = ExternalBlob__671167343;
+type ExternalBlob__671167343 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JobRole__77655071 =
+  {
+    #acCleaning;
+    #acRepair;
+    #babyCare;
+    #bathroomCleaning;
+    #batteryRepair;
+    #bikeMechanic;
+    #carMechanic;
+    #carpenter;
+    #elderCare;
+    #electrician;
+    #femaleBeauty;
+    #houseCleaning;
+    #kitchenCleaning;
+    #maleGrooming;
+    #petCare;
+    #plumber;
+    #punctureRepair;
+    #refrigeratorRepair;
+    #washingMachineRepair
+  };
+type LabourCharges__745373834 = {perDay : Nat; perHour : ?Nat};
+type Language__824734625 = {#english; #hindi; #telugu};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ProviderProfile__74488041 =
+  {
+    address : Text;
+    age : Nat;
+    approvalStatus : ApprovalStatus__647984539;
+    approvedAt : ?Timestamp__301639476;
+    city : Text;
+    email : ?Text;
+    fullName : Text;
+    jobRoles : [JobRole__77655071];
+    labourCharges : LabourCharges__745373834;
+    languages : [Language__824734625];
+    phone : Text;
+    pincode : Text;
+    principal : UserId__158757552;
+    registeredAt : Timestamp__301639476;
+    state : Text;
+    violationStatus : ViolationStatus__831925794;
+    workExperience : ExperienceRange__577261143;
+    workPhotos : [ExternalBlob__10656155]
+  };
+type Review__174614173 =
+  {
+    bookingId : Nat;
+    comment : Text;
+    createdAt : Timestamp__301639476;
+    customerId : UserId__158757552;
+    id : Nat;
+    rating : Nat
+  };
+type ServiceCategory__347638389 =
+  {
+    #applianceServices;
+    #beautyServices;
+    #careServices;
+    #homeServices;
+    #utilityServices;
+    #vehicleServices
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type ViolationStatus__831925794 = {#banned; #none; #suspended; #warning};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable bookingState : {var nextId : Nat; var nextReviewId : Nat};
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__628731632]];
+      var elementIndex : Nat__490723111
+    };
+  stable customers :
+    {
+      var root : Node__46230540<Principal, CustomerProfile__618613503>;
+      var size : Nat__490723111
+    };
+  stable providers :
+    {
+      var root : Node__46230540<Principal, ProviderProfile__74488041>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Review__174614173]];
+      var elementIndex : Nat__490723111
+    }
+};

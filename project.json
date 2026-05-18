@@ -1,0 +1,22 @@
+{
+  "overview": "ServiceHub 360 is an on-demand multi-service marketplace connecting customers with verified professionals across home, vehicle, appliance, care, utility, and beauty services. Features three URL-differentiated portals for customers, providers, and admins with full approval and booking management workflows.",
+  "features": [
+    "Hero landing page with 6 service categories",
+    "Customer portal — register, browse approved providers, book services, view bookings, rate & review",
+    "Provider portal — partner registration form with multi-select job roles, labour rates, work photos, booking management",
+    "Admin portal — provider approval queue, approve/reject, dashboard stats, all customers and bookings",
+    "Role-based access (customer, provider, admin) with Internet Identity authentication",
+    "Image uploads for provider work photos via object-storage",
+    "Violation policy tracking (warning → suspension → ban)"
+  ],
+  "category": "marketplace",
+  "tags": [
+    "marketplace",
+    "services",
+    "booking",
+    "on-demand",
+    "multi-role",
+    "admin-approval"
+  ],
+  "last_updated": "2026-05-18T18:23:35.159Z"
+}

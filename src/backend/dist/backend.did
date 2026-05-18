@@ -1,0 +1,222 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type ViolationStatus = 
+ variant {
+   banned;
+   none;
+   suspended;
+   warning;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type ServiceCategory = 
+ variant {
+   applianceServices;
+   beautyServices;
+   careServices;
+   homeServices;
+   utilityServices;
+   vehicleServices;
+ };
+type ReviewInput = 
+ record {
+   bookingId: nat;
+   comment: text;
+   rating: nat;
+ };
+type Review = 
+ record {
+   bookingId: nat;
+   comment: text;
+   createdAt: Timestamp;
+   customerId: UserId;
+   id: nat;
+   rating: nat;
+ };
+type ProviderRegistrationInput = 
+ record {
+   address: text;
+   age: nat;
+   city: text;
+   email: opt text;
+   fullName: text;
+   jobRoles: vec JobRole;
+   labourCharges: LabourCharges;
+   languages: vec Language;
+   phone: text;
+   pincode: text;
+   state: text;
+   workExperience: ExperienceRange;
+   workPhotos: vec ExternalBlob;
+ };
+type ProviderProfile = 
+ record {
+   address: text;
+   age: nat;
+   approvalStatus: ApprovalStatus;
+   approvedAt: opt Timestamp;
+   city: text;
+   email: opt text;
+   fullName: text;
+   jobRoles: vec JobRole;
+   labourCharges: LabourCharges;
+   languages: vec Language;
+   phone: text;
+   pincode: text;
+   "principal": UserId;
+   registeredAt: Timestamp;
+   state: text;
+   violationStatus: ViolationStatus;
+   workExperience: ExperienceRange;
+   workPhotos: vec ExternalBlob;
+ };
+type Language = 
+ variant {
+   english;
+   hindi;
+   telugu;
+ };
+type LabourCharges = 
+ record {
+   perDay: nat;
+   perHour: opt nat;
+ };
+type JobRole = 
+ variant {
+   acCleaning;
+   acRepair;
+   babyCare;
+   bathroomCleaning;
+   batteryRepair;
+   bikeMechanic;
+   carMechanic;
+   carpenter;
+   elderCare;
+   electrician;
+   femaleBeauty;
+   houseCleaning;
+   kitchenCleaning;
+   maleGrooming;
+   petCare;
+   plumber;
+   punctureRepair;
+   refrigeratorRepair;
+   washingMachineRepair;
+ };
+type ExternalBlob = blob;
+type ExperienceRange = 
+ variant {
+   elevenToFifteen;
+   fortyFivePlus;
+   oneToTwo;
+   sixToTen;
+   sixteenToTwenty;
+   thirtyOnePlus;
+   threeToFive;
+   twentyOneToThirty;
+ };
+type DashboardStats = 
+ record {
+   pendingApprovals: nat;
+   totalBookings: nat;
+   totalCustomers: nat;
+   totalProviders: nat;
+ };
+type CustomerProfile = 
+ record {
+   aadhaarNumber: text;
+   address: text;
+   age: nat;
+   city: text;
+   email: text;
+   name: text;
+   phone: text;
+   pinCode: text;
+   "principal": UserId;
+   registeredAt: Timestamp;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type BookingInput = 
+ record {
+   bookingDate: Timestamp;
+   providerId: UserId;
+   serviceCategory: ServiceCategory;
+ };
+type Booking = 
+ record {
+   bookingDate: Timestamp;
+   createdAt: Timestamp;
+   customerId: UserId;
+   id: nat;
+   providerId: UserId;
+   serviceCategory: ServiceCategory;
+   status: BookingStatus;
+ };
+type ApprovalStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  adminApproveProvider: (providerId: principal) -> ();
+  adminGetAllBookings: () -> (vec Booking) query;
+  adminGetAllCustomers: () -> (vec CustomerProfile) query;
+  adminGetAllProviders: () -> (vec ProviderProfile) query;
+  adminGetDashboardStats: () -> (DashboardStats) query;
+  adminRejectProvider: (providerId: principal) -> ();
+  adminUpdateViolationStatus: (providerId: principal, status:
+   ViolationStatus) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createBooking: (input: BookingInput) -> (Booking);
+  getApprovedProviders: () -> (vec ProviderProfile) query;
+  getBookingById: (id: nat) -> (opt Booking) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyBookings: () -> (vec Booking) query;
+  getMyCustomerProfile: () -> (opt CustomerProfile) query;
+  getMyProviderProfile: () -> (opt ProviderProfile) query;
+  getProviderReviews: (providerId: principal) -> (vec Review) query;
+  getProvidersByCategory: (category: ServiceCategory) ->
+   (vec ProviderProfile) query;
+  getUserRole: () -> (text) query;
+  isCallerAdmin: () -> (bool) query;
+  registerCustomer: (name: text, age: nat, address: text, city: text,
+   pinCode: text, aadhaarNumber: text, phone: text, email: text) ->
+   (CustomerProfile);
+  registerProvider: (input: ProviderRegistrationInput) -> (ProviderProfile);
+  submitReview: (input: ReviewInput) -> (Review);
+  updateBookingStatus: (id: nat, status: BookingStatus) -> ();
+}
